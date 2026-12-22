@@ -1,0 +1,103 @@
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 4.4;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: var(--sage-100);
+}
+
+.avatar[data-variant="1"] {
+  background: var(--coral-100);
+}
+
+.avatar[data-variant="2"] {
+  background: var(--ivory-200);
+}
+
+.avatar[data-variant="3"] {
+  background: var(--sage-200);
+}
+
+/* Soft organic forms suggesting a portrait, without depicting a real person */
+.avatar::before {
+  content: "";
+  position: absolute;
+  bottom: -18%;
+  left: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateX(-50%);
+}
+
+.avatar span {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem);
+  color: var(--navy);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.role {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral-700);
+}
+
+.name {
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+}
+
+.focus {
+  margin-top: 0.5rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+@media (max-width: 1000px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+  }
+}

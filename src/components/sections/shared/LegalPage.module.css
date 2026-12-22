@@ -1,0 +1,26 @@
+.section {
+  padding-bottom: var(--section-y);
+}
+
+.body {
+  margin-top: 3rem;
+}
+
+.body h2 {
+  margin-top: 2.75rem;
+  font-size: var(--fs-h3);
+}
+
+.body p,
+.body li {
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.body ul {
+  padding-left: 1.25rem;
+}
+
+.body li {
+  margin-top: 0.5rem;
+}

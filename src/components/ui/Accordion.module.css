@@ -1,0 +1,120 @@
+.accordion {
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.6rem 0;
+  text-align: left;
+  color: var(--navy);
+}
+
+.trigger:focus-visible {
+  outline-offset: 4px;
+}
+
+.question {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  line-height: 1.3;
+  font-variation-settings: "opsz" 36, "SOFT" 50;
+  transition: color 0.25s var(--ease);
+}
+
+.trigger:hover .question {
+  color: var(--sage-700);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.item[data-open="true"] .icon {
+  transform: rotate(45deg);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--ivory);
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.answer {
+  max-width: 44rem;
+  padding: 0 3.5rem 1.75rem 0;
+  color: var(--text-muted);
+}
+
+.answer p + p {
+  margin-top: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .answer {
+    padding-right: 0;
+  }
+}
+
+/* Light variant for navy backgrounds */
+.light {
+  border-color: rgba(248, 246, 240, 0.18);
+}
+
+.light .item {
+  border-color: rgba(248, 246, 240, 0.18);
+}
+
+.light .trigger {
+  color: var(--ivory);
+}
+
+.light .trigger:hover .question {
+  color: var(--coral);
+}
+
+.light .icon {
+  border-color: rgba(248, 246, 240, 0.35);
+}
+
+.light .item[data-open="true"] .icon {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--navy);
+}
+
+.light .answer {
+  color: rgba(248, 246, 240, 0.78);
+}

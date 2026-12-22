@@ -1,0 +1,254 @@
+.hero {
+  position: relative;
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+}
+
+/* Copy ------------------------------------------------------------------ */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  padding: 0.45rem 1rem 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-100);
+}
+
+.title {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.trust li {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.45;
+  white-space: nowrap; /* wrap whole items, never mid-label */
+  gap: 0.55rem;
+}
+
+.trust svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.2rem;
+  border-radius: 50%;
+  background: var(--sage-100);
+  fill: none;
+  stroke: var(--sage-700);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Visual composition ----------------------------------------------------- */
+
+.visual {
+  position: relative;
+  aspect-ratio: 0.86;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+}
+
+.blob {
+  position: absolute;
+  inset: 6% -10% -4% 12%;
+  z-index: -1;
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+  background: var(--sage-200);
+  opacity: 0.75;
+}
+
+.sun {
+  position: absolute;
+  top: -2%;
+  right: 6%;
+  z-index: 2;
+  width: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 10px rgba(233, 161, 142, 0.18);
+}
+
+.main,
+.inset {
+  position: absolute;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.main {
+  inset: 0 0 8% 14%;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.inset {
+  left: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1.15;
+  border: 6px solid var(--ivory);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.main .cover {
+  object-position: 55% 50%;
+}
+
+.card {
+  position: absolute;
+  top: 34%;
+  left: -6%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 15.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.card strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--coral-100);
+  color: var(--coral-700);
+}
+
+.cardIcon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .card {
+    left: -2%;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    max-width: 520px;
+    justify-self: center;
+    margin-top: 1rem;
+  }
+
+  .card {
+    left: auto;
+    right: -2%;
+    top: auto;
+    bottom: 14%;
+  }
+}
+
+@media (max-width: 520px) {
+  .visual {
+    aspect-ratio: 0.9;
+  }
+
+  .main {
+    inset: 0 0 10% 8%;
+  }
+
+  .card {
+    left: 0;
+    right: auto;
+    top: 4%;
+    bottom: auto;
+    max-width: 13.5rem;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .cardIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .ctas > * {
+    flex: 1 1 100%;
+  }
+
+  .trust {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,35 @@
+.section {
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  left: -18rem;
+  bottom: -22rem;
+  z-index: -1;
+  width: 44rem;
+  height: 44rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 175, 154, 0.2), transparent 62%);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.intro p {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: rgba(248, 246, 240, 0.78);
+}
+
+@media (max-width: 860px) {
+  .header {
+    grid-template-columns: 1fr;
+  }
+}

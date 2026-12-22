@@ -1,0 +1,26 @@
+.mission {
+  max-width: 62rem;
+  margin-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.missionLabel {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--coral-700);
+}
+
+.missionText {
+  font-size: clamp(1.85rem, 1.3rem + 2.4vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.valuesHeading {
+  margin-bottom: 2.5rem;
+}
+
+.philosophyGrid {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}

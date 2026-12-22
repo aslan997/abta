@@ -1,0 +1,152 @@
+.button {
+  --btn-bg: var(--navy);
+  --btn-fg: var(--ivory);
+  --btn-border: var(--navy);
+  --btn-bg-hover: var(--navy-700);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button:hover {
+  background: var(--btn-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -14px rgba(23, 43, 58, 0.55);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.lg {
+  min-height: 3.5rem;
+  padding: 1rem 1.9rem;
+  font-size: 1.025rem;
+}
+
+.primary {
+  /* defaults */
+}
+
+.accent {
+  --btn-bg: var(--coral);
+  --btn-fg: var(--navy);
+  --btn-border: var(--coral);
+  --btn-bg-hover: #efb3a3;
+}
+
+.secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--navy);
+  --btn-border: var(--line-strong);
+  --btn-bg-hover: var(--white);
+}
+
+.secondary:hover {
+  border-color: var(--navy);
+}
+
+.light {
+  --btn-bg: var(--ivory);
+  --btn-fg: var(--navy);
+  --btn-border: var(--ivory);
+  --btn-bg-hover: var(--white);
+}
+
+.outline-light {
+  --btn-bg: transparent;
+  --btn-fg: var(--ivory);
+  --btn-border: rgba(248, 246, 240, 0.4);
+  --btn-bg-hover: rgba(248, 246, 240, 0.1);
+}
+
+.light:focus-visible,
+.outline-light:focus-visible,
+.accent:focus-visible {
+  outline-color: var(--coral);
+}
+
+.arrow {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.button:hover .arrow,
+.textLink:hover .arrow {
+  transform: translateX(4px);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.25rem;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.975rem;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+
+.textLink:hover {
+  background-size: 100% 1px;
+}
+
+.textLinkLight {
+  color: var(--ivory);
+}
+
+.textLinkLight:focus-visible {
+  outline-color: var(--coral);
+}
+
+@media (max-width: 420px) {
+  .button {
+    white-space: normal;
+    text-align: center;
+  }
+}

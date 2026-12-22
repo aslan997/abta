@@ -1,0 +1,148 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: rgba(248, 246, 240, 0.74);
+  font-size: var(--fs-small);
+}
+
+/* Soft organic glow in the corner, echoing the logo's sun */
+.footer::before {
+  content: "";
+  position: absolute;
+  right: -12rem;
+  top: -14rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 175, 154, 0.16), transparent 65%);
+  pointer-events: none;
+}
+
+.footer a {
+  color: rgba(248, 246, 240, 0.86);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.footer a:hover {
+  color: var(--coral);
+}
+
+.top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 3rem;
+  padding-block: clamp(4rem, 3rem + 4vw, 6rem) 3.5rem;
+}
+
+.intro {
+  max-width: 24rem;
+}
+
+.intro p {
+  margin-top: 1.5rem;
+  line-height: 1.7;
+}
+
+.brand {
+  display: inline-flex;
+  border-radius: 8px;
+}
+
+.demo {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--coral);
+  color: rgba(248, 246, 240, 0.62);
+  font-size: var(--fs-xs);
+}
+
+.heading {
+  margin-bottom: 1.15rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.followHeading {
+  margin-top: 2rem;
+}
+
+.column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-style: normal;
+}
+
+.placeholderTag {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 240, 0.5);
+}
+
+.column .social {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.social span {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px dashed rgba(248, 246, 240, 0.28);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  color: rgba(248, 246, 240, 0.66);
+}
+
+.bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.75rem 2.25rem;
+  border-top: 1px solid rgba(248, 246, 240, 0.12);
+  font-size: var(--fs-xs);
+}
+
+.legal {
+  display: flex;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
+  }
+
+  .top > .column:last-child {
+    grid-column: 1 / -1;
+  }
+}

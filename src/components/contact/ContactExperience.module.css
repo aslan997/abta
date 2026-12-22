@@ -1,0 +1,120 @@
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  transition:
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.path:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.path[data-active="true"] {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy), var(--shadow-sm);
+}
+
+.pathIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--sage-100);
+  color: var(--navy);
+}
+
+.path[data-active="true"] .pathIcon {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.pathIcon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  stroke-width: 1.6;
+}
+
+.pathTitle {
+  font-size: 1.45rem;
+}
+
+.pathText {
+  flex: 1;
+  margin-top: 0.5rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.pathButton {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--navy);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.pathButton:hover,
+.pathButton[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--ivory);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+
+.formArea {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    position: static;
+    order: 2;
+  }
+}
+
+@media (max-width: 800px) {
+  .paths {
+    grid-template-columns: 1fr;
+  }
+}

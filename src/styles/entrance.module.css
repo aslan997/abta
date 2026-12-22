@@ -1,0 +1,37 @@
+/*
+ * Above-the-fold entrance animations. Pure CSS so hero content paints
+ * immediately without waiting for JavaScript; the global
+ * prefers-reduced-motion rule in globals.css neutralises them.
+ */
+
+.enter {
+  animation: rise 0.9s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.enterImage {
+  animation: unveil 1.2s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(8% 6% 0 6% round 999px 999px 28px 28px);
+    transform: scale(1.03);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: none;
+  }
+}

@@ -1,0 +1,25 @@
+.roles {
+  border-top: 1px solid var(--line);
+}
+
+.roles li {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.abbr {
+  flex: none;
+  min-width: 4rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--sage-700);
+}
+
+.ctas {
+  margin-top: 2.25rem;
+}

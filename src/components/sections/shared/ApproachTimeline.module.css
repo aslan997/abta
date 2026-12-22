@@ -1,0 +1,112 @@
+.timeline {
+  --line-color: rgba(248, 246, 240, 0.28);
+  --node-ring: rgba(248, 246, 240, 0.35);
+  --node-bg: var(--navy);
+  --title: var(--ivory);
+  --text: rgba(248, 246, 240, 0.76);
+  --num: var(--coral);
+
+  position: relative;
+}
+
+.light {
+  --line-color: var(--line-strong);
+  --node-ring: var(--sage);
+  --node-bg: var(--ivory);
+  --title: var(--navy);
+  --text: var(--text-muted);
+  --num: var(--sage-700);
+}
+
+.line {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--coral) 0%, var(--line-color) 35%, var(--line-color) 100%);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.step {
+  position: relative;
+}
+
+.node {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--node-ring);
+  border-radius: 50%;
+  background: var(--node-bg);
+}
+
+.node span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--num);
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+  color: var(--title);
+}
+
+.summary {
+  margin-top: 0.85rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.detail {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line-color);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .line {
+    top: 0.9rem;
+    bottom: 0.9rem;
+    left: 0.9rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--coral) 0%, var(--line-color) 30%, var(--line-color) 100%);
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .step {
+    padding-left: 3.25rem;
+  }
+
+  .node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+}

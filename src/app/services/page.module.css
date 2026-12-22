@@ -1,0 +1,51 @@
+.jump {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem 0.55rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.jump a:hover {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.jump svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.services {
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) calc(var(--section-y) * 0.5);
+  background: var(--white);
+  border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+}
+
+.notice {
+  max-width: 52rem;
+}
+
+.ctaRow {
+  margin-top: 2.5rem;
+}

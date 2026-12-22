@@ -1,0 +1,42 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* contain decorative offset shapes; unlike hidden, keeps sticky working */
+}
+
+.space-default {
+  padding-block: var(--section-y);
+}
+
+.space-compact {
+  padding-block: calc(var(--section-y) * 0.65);
+}
+
+.space-none {
+  padding-block: 0;
+}
+
+.ivory {
+  background-color: transparent;
+}
+
+.white {
+  background-color: var(--white);
+}
+
+.sage {
+  background-color: var(--sage-100);
+}
+
+.sand {
+  background-color: var(--ivory-200);
+}
+
+.navy {
+  background-color: var(--navy);
+  color: rgba(248, 246, 240, 0.86);
+}
+
+.navy :where(h1, h2, h3, h4) {
+  color: var(--ivory);
+}

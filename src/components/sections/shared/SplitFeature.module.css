@@ -1,0 +1,124 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 1rem + 6vw, 7rem);
+}
+
+.reverse .media {
+  order: 2;
+}
+
+.media {
+  position: relative;
+  padding: 1.5rem 1.5rem 2.5rem 0;
+}
+
+.reverse .media {
+  padding: 1.5rem 0 2.5rem 1.5rem;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.rounded {
+  border-radius: var(--radius-lg);
+}
+
+.arch {
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+.organic {
+  border-radius: 46% 54% 42% 58% / 38% 40% 60% 62%;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Decorative offset shape behind the photo */
+.shape {
+  position: absolute;
+  z-index: -1;
+}
+
+.shape-rounded {
+  inset: 0 0 1rem 2.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--sage-100);
+  transform: translate(1.5rem, 0);
+}
+
+.reverse .shape-rounded {
+  inset: 0 2.5rem 1rem 0;
+  transform: translate(-1.5rem, 0);
+}
+
+.shape-arch {
+  right: 0;
+  top: 0;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--coral-100);
+}
+
+.shape-organic {
+  inset: 8% -4% -2% 10%;
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+  background: var(--sage-200);
+  opacity: 0.6;
+}
+
+.secondary {
+  position: absolute;
+  left: -1.5rem;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 6px solid var(--ivory);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.reverse .secondary {
+  left: auto;
+  right: -1.5rem;
+}
+
+.body {
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reverse .media {
+    order: 0;
+  }
+
+  .media,
+  .reverse .media {
+    max-width: 540px;
+    padding: 1rem 1rem 2rem 0;
+  }
+
+  .frame {
+    aspect-ratio: 4 / 3.6;
+  }
+
+  .secondary,
+  .reverse .secondary {
+    left: auto;
+    right: 0;
+    width: 36%;
+  }
+}

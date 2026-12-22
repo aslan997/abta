@@ -1,0 +1,80 @@
+.wrap {
+  padding-block: var(--section-y);
+}
+
+.band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(1.75rem, 1rem + 5vw, 6rem);
+  border-radius: clamp(24px, 3vw, 40px);
+  background: var(--navy);
+  color: rgba(248, 246, 240, 0.8);
+}
+
+/* Organic layered shapes */
+.band::before,
+.band::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.band::before {
+  right: -10rem;
+  bottom: -16rem;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, rgba(155, 175, 154, 0.32), transparent 66%);
+}
+
+.band::after {
+  right: 18%;
+  top: -5rem;
+  width: 10rem;
+  height: 10rem;
+  border: 1px solid rgba(233, 161, 142, 0.45);
+}
+
+.decor {
+  position: absolute;
+  right: clamp(1.5rem, 6vw, 6rem);
+  bottom: clamp(1.5rem, 4vw, 4rem);
+  z-index: -1;
+  opacity: 0.16;
+}
+
+.mark {
+  width: clamp(8rem, 6rem + 10vw, 16rem);
+  height: auto;
+}
+
+.content {
+  max-width: 44rem;
+}
+
+.title {
+  font-size: var(--fs-h1);
+  color: var(--ivory);
+}
+
+.text {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 520px) {
+  .ctas > * {
+    flex: 1 1 100%;
+  }
+}
